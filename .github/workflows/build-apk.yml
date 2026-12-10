@@ -27,7 +27,7 @@ jobs:
         run: npm install --global eas-cli
 
       - name: Initialize EAS project
-        run: eas project:init --non-interactive
+        run: eas project:init --force --non-interactive
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
