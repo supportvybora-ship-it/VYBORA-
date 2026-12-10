@@ -24,10 +24,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Install EAS CLI
         run: npm install --global eas-cli
@@ -49,20 +48,16 @@ jobs:
           ")
 
           echo "BUILD_ID=$BUILD_ID" >> "$GITHUB_ENV"
-          echo "Build ID: $BUILD_ID"
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
       - name: Download APK
-        run: |
-          eas build:download --id "$BUILD_ID" --path ./VYBORA.apk
+        run: eas build:download --id "$BUILD_ID" --path ./VYBORA.apk
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
       - name: Verify APK
-        run: |
-          test -s ./VYBORA.apk
-          ls -lh ./VYBORA.apk
+        run: test -s ./VYBORA.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
