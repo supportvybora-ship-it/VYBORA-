@@ -52,7 +52,11 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
       - name: Download APK
-        run: eas build:download --id "$BUILD_ID" --output ./VYBORA.apk
+        run: |
+          eas build:download "$BUILD_ID" --non-interactive
+          APK_FILE=$(find . -maxdepth 1 -type f -name '*.apk' -print -quit)
+          test -n "$APK_FILE"
+          mv "$APK_FILE" ./VYBORA.apk
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
