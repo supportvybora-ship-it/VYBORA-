@@ -4,17 +4,16 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDQ3rZpLLhyoxhPQXyr09JSRi-T8dtZ4Vk",
-  authDomain: "vybora-11958.firebaseapp.com",
-  projectId: "vybora-11958",
-  storageBucket: "vybora-11958.firebasestorage.app",
-  messagingSenderId: "958963396290",
-  appId: "1:958963396290:web:8f7542c1f29a4dee84d55b",
-  measurementId: "G-4Y3LJ8TLW7"
+  apiKey: 'AIzaSyAaO9nOR1z7VH-caTXpwGcWzVzYEmSl91o',
+  authDomain: 'vybora-62370.firebaseapp.com',
+  projectId: 'vybora-62370',
+  storageBucket: 'vybora-62370.firebasestorage.app',
+  messagingSenderId: '580873637046',
+  appId: '1:580873637046:web:1a88257486fa3e734a2a17',
+  measurementId: 'G-EYCK64DLFT'
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export default app;
+export const firebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
+export const auth = getAuth(firebaseApp);
+export const db = getFirestore(firebaseApp);
+export { firebaseConfig };
