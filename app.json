@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "VYBORA",
+    "slug": "vybora",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#100522"
+    },
+    "android": {
+      "package": "com.vybora.app"
+    },
+    "ios": {
+      "bundleIdentifier": "com.vybora.app"
+    }
+  }
+}
