@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "VYBORA",
@@ -5,11 +6,18 @@
     "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
+    "icon": "./vybora-icon.png",
     "splash": {
+      "image": "./vybora-splash.png",
+      "resizeMode": "contain",
       "backgroundColor": "#100522"
     },
     "android": {
-      "package": "com.vybora.app"
+      "package": "com.vybora.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./vybora-icon.png",
+        "backgroundColor": "#100522"
+      }
     },
     "ios": {
       "bundleIdentifier": "com.vybora.app"
