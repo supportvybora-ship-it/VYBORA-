@@ -32,7 +32,7 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
       - name: Build Android APK and wait
-        run: eas build --platform android --profile preview --non-interactive --wait
+        run: eas build:download --id "$BUILD_ID" --path ./VYBORA.apk
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
