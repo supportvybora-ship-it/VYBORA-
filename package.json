@@ -11,6 +11,8 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "expo-local-authentication": "~17.0.0",
+"expo-clipboard": "~8.0.0",
     "expo": "~54.0.0",
     "expo-status-bar": "~3.0.0",
     "react": "19.1.0",
