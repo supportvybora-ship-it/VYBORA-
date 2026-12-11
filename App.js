@@ -6,7 +6,8 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import * as LocalAuthentication from 'expo-local-authentication';
 import * as Clipboard from 'expo-clipboard';
-import { auth, db } from './firebaseConfig';
+import { auth, db } from './firebase';
+
 import {
   collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, setDoc, serverTimestamp
 } from 'firebase/firestore';
