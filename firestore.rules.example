@@ -1,18 +1,27 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Keep the live database rules deny-all until custom admin claims are configured.
-    // This example is NOT ready to publish as-is.
-    function isAdmin() {
-      return request.auth != null && request.auth.token.admin == true;
+    function isMasterAdmin() {
+      return request.auth != null &&
+             request.auth.token.email != null &&
+             request.auth.token.email.lower() == 'support.vybora@gmail.com';
     }
+
     match /premiumPlans/{planId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if isMasterAdmin();
     }
+
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && (request.auth.uid == userId || isMasterAdmin());
     }
+
+    match /messages/{messageId} {
+      allow read, create: if request.auth != null;
+      allow update, delete: if isMasterAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
