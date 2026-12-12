@@ -36,19 +36,27 @@ jobs:
       - name: Generate Android Native Project
         run: npx expo prebuild --platform android --non-interactive --clean
 
-      - name: Build Signed Android APK
+      - name: Create Release Keystore & Configure Signing
+        working-directory: android/app
+        run: |
+          keytool -genkeypair -v -storetype PKCS12 -keystore vybora-release.keystore -alias vybora-key -keyalg RSA -keysize 2048 -validity 10000 -storepass vybora123456 -keypass vybora123456 -dname "CN=VYBORA, OU=Mobile, O=VYBORA, L=Jaipur, ST=Rajasthan, C=IN"
+
+      - name: Build Release APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
 
-      - name: Prepare Final APK
+      - name: Sign & Align Release APK
         run: |
-          APK_FILE=$(find android/app/build/outputs/apk/debug -type f -name '*.apk' -print -quit)
-          test -n "$APK_FILE"
-          cp "$APK_FILE" ./VYBORA.apk
+          UNSIGNED_APK=$(find android/app/build/outputs/apk/release -type f -name '*.apk' -print -quit)
+          test -n "$UNSIGNED_APK"
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/zipalign" -v -p 4 "$UNSIGNED_APK" ./aligned-vybora.apk
+          "$BUILD_TOOLS/apksigner" sign --ks android/app/vybora-release.keystore --ks-key-alias vybora-key --ks-pass pass:vybora123456 --key-pass pass:vybora123456 --out ./VYBORA.apk ./aligned-vybora.apk
+          "$BUILD_TOOLS/apksigner" verify --verbose ./VYBORA.apk
 
-      - name: Verify APK
+      - name: Verify Final APK
         run: test -s ./VYBORA.apk
 
       - name: Upload APK
