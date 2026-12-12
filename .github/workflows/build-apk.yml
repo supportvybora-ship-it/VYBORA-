@@ -31,10 +31,7 @@ jobs:
           java-version: '17'
 
       - name: Install dependencies
-        run: npm install
-
-      - name: Fix Expo SDK 54 Package Versions
-        run: npx expo install --fix
+        run: npm install --legacy-peer-deps
 
       - name: Generate Android Native Project
         run: npx expo prebuild --platform android --non-interactive --clean
