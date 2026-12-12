@@ -36,15 +36,15 @@ jobs:
       - name: Generate Android Native Project
         run: npx expo prebuild --platform android --non-interactive --clean
 
-      - name: Build Android APK
+      - name: Build Signed Android APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleDebug --no-daemon
 
       - name: Prepare Final APK
         run: |
-          APK_FILE=$(find android/app/build/outputs/apk/release -type f -name '*.apk' -print -quit)
+          APK_FILE=$(find android/app/build/outputs/apk/debug -type f -name '*.apk' -print -quit)
           test -n "$APK_FILE"
           cp "$APK_FILE" ./VYBORA.apk
 
